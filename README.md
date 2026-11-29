@@ -33,4 +33,10 @@ $ docs --all-features
 $ docs --no-default-features --features foo
 ```
 
+To build documentation with docs.rs-style settings (`--all-features`, `--cfg docsrs`, and `RUSTC_BOOTSTRAP=1`), run:
+
+```sh
+$ docs --docsrs
+```
+
 To see the full list of options, run `docs --help`.
