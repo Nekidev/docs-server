@@ -25,4 +25,12 @@ You can now try to create, edit, or delete any file. You'll see displayed in you
 
 Reloading the web server in your browser will show the updated documentation.
 
+You can also pass feature flags just like `cargo doc`:
+
+```sh
+$ docs -F foo,bar
+$ docs --all-features
+$ docs --no-default-features --features foo
+```
+
 To see the full list of options, run `docs --help`.
