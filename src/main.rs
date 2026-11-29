@@ -40,6 +40,18 @@ struct Args {
     #[arg(short, long)]
     exclude: Vec<String>,
 
+    /// Space or comma separated list of features to activate.
+    #[arg(short = 'F', long)]
+    features: Vec<String>,
+
+    /// Activate all available features.
+    #[arg(long)]
+    all_features: bool,
+
+    /// Do not activate the `default` feature.
+    #[arg(long)]
+    no_default_features: bool,
+
     /// The address to bind the documentation server to.
     #[arg(short, long, default_value_t = SocketAddr::from(([0, 0, 0, 0], 8000)))]
     bind: SocketAddr,
@@ -219,6 +231,19 @@ fn get_cargo_args(args: &Args, packages: &[Package]) -> Vec<String> {
         cargo_args.push("--document-private-items".to_string());
     }
 
+    if args.all_features {
+        cargo_args.push("--all-features".to_string());
+    }
+
+    if args.no_default_features {
+        cargo_args.push("--no-default-features".to_string());
+    }
+
+    for feature in &args.features {
+        cargo_args.push("--features".to_string());
+        cargo_args.push(feature.clone());
+    }
+      
     if args.docsrs {
         cargo_args.push("--all-features".to_string());
         cargo_args.push("--config".to_string());
