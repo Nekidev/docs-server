@@ -51,6 +51,10 @@ struct Args {
     /// Also display private modules and items.
     #[arg(short = 'r', long)]
     with_private: bool,
+
+    /// Build documentation with docs.rs-style configuration.
+    #[arg(long)]
+    docsrs: bool,
 }
 
 #[tokio::main]
@@ -186,9 +190,16 @@ async fn compiler(
     mut changes_rx: Receiver<usize>,
 ) -> anyhow::Result<()> {
     loop {
-        Command::new("cargo")
+        let mut command = Command::new("cargo");
+        command
             .current_dir(&*args.root)
-            .args(get_cargo_args(&args, &packages))
+            .args(get_cargo_args(&args, &packages));
+
+        if args.docsrs {
+            command.env("RUSTC_BOOTSTRAP", "1");
+        }
+
+        command
             .output()
             .await
             .context("Failed to run `cargo doc`")?;
@@ -206,6 +217,12 @@ fn get_cargo_args(args: &Args, packages: &[Package]) -> Vec<String> {
 
     if args.with_private {
         cargo_args.push("--document-private-items".to_string());
+    }
+
+    if args.docsrs {
+        cargo_args.push("--all-features".to_string());
+        cargo_args.push("--config".to_string());
+        cargo_args.push("build.rustdocflags=['--cfg', 'docsrs']".to_string());
     }
 
     cargo_args

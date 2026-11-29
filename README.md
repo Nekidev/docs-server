@@ -25,4 +25,10 @@ You can now try to create, edit, or delete any file. You'll see displayed in you
 
 Reloading the web server in your browser will show the updated documentation.
 
+To build documentation with docs.rs-style settings (`--all-features`, `--cfg docsrs`, and `RUSTC_BOOTSTRAP=1`), run:
+
+```sh
+$ docs --docsrs
+```
+
 To see the full list of options, run `docs --help`.
